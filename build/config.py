@@ -1,7 +1,7 @@
 """Shared paths. Everything raw stays in WORK (gitignored in the assistant repo)."""
 import os
 ASSIST = os.environ.get("NOROADS_ASSIST", "/Users/zeeshan/Projects/digitinize-assistant")
-MSGSTORE = f"{ASSIST}/data/whatsapp-backup/msgstore.db"
+MSGSTORE = f"{ASSIST}/data/whatsapp-backup-2212/msgstore.db"  # decrypted backup of 22 Dec 2026 (a superset of the 13 Oct one; same ids)
 ASSISTDB = f"{ASSIST}/data/assistant.db"
 MEDIA_SRC = f"{ASSIST}/data/noroads-media"
 WORK = f"{ASSIST}/data/noroads-site-work"

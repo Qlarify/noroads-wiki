@@ -64,7 +64,7 @@ def video(src, h):
         subprocess.run([FFMPEG, "-y", "-v", "error", "-i", dst, "-frames:v", "1", "-vf", "scale=480:-2", poster], check=False)
     return dst, False
 
-SALE_STRICT = re.compile(r"for sale|sale alert|\bselling\b|asking price|expected price|\bsold\b|price:|contact:", re.I)
+SALE_STRICT = re.compile(r"for sale|sale alert|\bselling\b|asking price|expected price|price:|contact:", re.I)
 sale_times = {}  # group -> list of (ts, sender) of messages that look like sale posts
 for _k in GROUPS:
     sale_times[_k] = [(json.loads(l)["ts"], json.loads(l)["sender"]) for l in open(f"{WORK}/{_k}.jsonl") if SALE_STRICT.search(json.loads(l)["text"] or "")]
