@@ -113,7 +113,7 @@ for key, g in GROUPS.items():
         if r["text"] or fp:
             rows.append(r)
         last = max(last, ts)
-    # tail (after the phone backup ends, up to 21 Oct 2026): live archive if present, else the assistant DB; text only
+    # tail (after the phone backup ends, to the newest message in the live archive): live archive if present, else the assistant DB; text only
     n_tail = 0
     live = load_live(key)
     tail = [(r["at"], r["speaker"], r["text"]) for r in live] if live else \
@@ -122,7 +122,7 @@ for key, g in GROUPS.items():
         dt = datetime.datetime.fromisoformat(at).replace(tzinfo=IST)
         ms = int(dt.timestamp()*1000)
         if re.match(r"\[(image|video|audio|sticker|document)", text or ""): continue  # placeholders from the live link
-        if ms > last and at < "2026-10-22":
+        if ms > last:
             if spk.startswith("+"): nm = first_name(names.get(spk[1:], "")) or "a member"
             elif spk.lower() == "unknown": nm = "a member"
             else: nm = first_name(spk) or "a member"

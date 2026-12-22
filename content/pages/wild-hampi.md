@@ -4,9 +4,9 @@ section: trails
 summary: Three-day guided tour through the dry lands of Central Karnataka. Ran 24 to 26 Jan 2026 with six riders.
 best: Cooler months. The organiser said the route "can get real hot real soon".
 hazards: Heat later in the year; one rider reported a highside on day 2.
-dates: 2026-01-24..2026-01-27
-keywords: hampi
-verified: 2026-01-27
+dates: 2026-01-24..2026-01-27,2026-11-05..2026-11-06,2026-12-15..2026-12-16
+keywords: hampi|bespoke
+verified: 2026-12-15
 ---
 ## What it is
 A guided Inner Circle tour, announced on 25 Dec 2025 as the first NOROADS ride of 2026, an all new route, limited to six slots. Details followed on 26 Dec 2025 with an itinerary PDF.
@@ -25,3 +25,7 @@ The organiser posted photos on day 2 and a "today's highlight" picture that even
 
 ## Afterwards
 In February a member asked about KLX for multi-day rides and was pointed to two riders who did "the recent hampi 3 day rides on the KLX" (4 Feb 2026). See [[bikes-kawasaki-klx|KLX notes]].
+
+## Recce and bespoke runs
+- **5 Nov 2026:** the organiser finished a recce of the Hampi tracks, starting from Hospet.
+- **15 Dec 2026:** a recap of **Bespoke Hampi**, three days for a private group of friends: farmland, windmills, forest patches and hilltop views, riding at golden hour. The post explains that a bespoke tour is built around a group's route, days, terrain, stays, food and support.

@@ -4,9 +4,9 @@ section: trails
 summary: The signature day ride. 100+ km of dirt starting near Nandi Hills, with a hill climb, a science centre halt and burgers.
 best: Feb to Mar when it is bone dry, said the organiser, but sand makes it a balance game.
 hazards: Loose sand on top of tracks in the dry months; heat; rain on the way home in late May.
-dates: 2026-02-28..2026-03-02,2026-05-30..2026-06-01
-keywords: 100k
-verified: 2026-05-31
+dates: 2026-02-28..2026-03-02,2026-05-30..2026-06-01,2026-11-11..2026-11-12,2026-12-21..2026-12-22
+keywords: 100k|bespoke
+verified: 2026-12-21
 ---
 ## Format (27 May 2026 announcement)
 - Sunrise breakfast meetup near Nandi Hills.
@@ -26,3 +26,8 @@ It opens in the shadow of Nandi Hills with narrow, technical, rocky tracks and a
 
 ## Food
 Jethro's burgers are part of the ride; members traded jokes about eating them (19 Jun 2026).
+
+## November to December
+- **21 Nov 2026:** promoted on 11 and 19 Nov as a full-day off-road tour outside the city. No recap was posted in the chat.
+- **20 Dec 2026, Bespoke 100K:** for the first time the 100K track ran as a private tour, for two first-time riders plus the crew (four in all). With no hurry they watched villagers ploughing and shepherds grazing; both completed the full distance (recap 21 Dec).
+- On 21 Dec a member asked for the 2027 schedule and the organiser said it would be posted soon; he had said the same in late November.

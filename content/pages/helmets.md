@@ -4,9 +4,9 @@ section: gear
 summary: What members said when asked for a good helmet for adv touring, with prices as given in Feb 2026 and later follow-ups.
 best: Try several; fit and weight matter more than brand, said more than one member.
 hazards: Check the certification first: ECE 22.06 or the equivalent, said a member (19 Sep 2026).
-dates: 2026-02-01..2026-02-02,2026-09-10..2026-09-11,2026-09-19..2026-09-21
-keywords: helmet|ls2|airoh|axxis|pioneer|explorer|bell mx|goggle
-verified: 2026-09-20
+dates: 2026-02-01..2026-02-02,2026-09-10..2026-09-11,2026-09-19..2026-09-21,2026-11-11..2026-11-12
+keywords: helmet|ls2|airoh|axxis|pioneer|explorer|bell mx|goggle|ear plug
+verified: 2026-11-11
 ---
 ## The shortlist on 1 Feb 2026
 A member asked for a helmet for adventure touring on a Himalayan 450. Answers:
@@ -25,3 +25,6 @@ Goggles give a narrower field of view than an adv visor, one member said. Anothe
 ## Later threads
 - 10 Sep 2026: a rider asking about the Axxis Wolf was told the Pioneer II is a newer helmet with the 06 certification, and "very few dual sport helmets out there". A member said it has much better wind noise suppression on 6,000 km of highway.
 - 19 to 20 Sep 2026: the Airoh Commander 2 has good ventilation but is noisy. Others use one full face and one dirt lid, a light full face like the NHK K5R (1380 g) or a Scorpion VX20 Air (1140 g). One member said you can add ear plugs and a balaclava but you cannot reduce helmet weight mid ride.
+
+## Ear plugs
+On 11 Nov 2026 members split: one prefers No Noise plugs as softer in the ear canal, another switched to Oxford plugs as softer and less clogging. It is personal.

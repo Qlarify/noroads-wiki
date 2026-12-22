@@ -1,23 +1,29 @@
-{"date":"2026-01-24","end":"2026-01-26","title":"Wild Hampi","kind":"Tour","text":"Three days, six riders, Rs 14,990. Farm tracks, hillocks, windmills, Central Karnataka. Inner Circle exclusive tour. First ride of 2026."}
-{"date":"2026-02-21","end":"2026-02-22","title":"Wild Chikmagalur","kind":"Tour","text":"Two days, all new track into the Western Ghats foothills."}
-{"date":"2026-02-28","title":"NOROADS 100K","kind":"Tour","text":"Bone dry, loose sand on top of the tracks. Hydration support praised by a rider."}
-{"date":"2026-03-07","title":"Jiffy","kind":"Tour","text":"Quick half-day adventure near Kanakapura (listed on the Feb-Mar calendar)."}
-{"date":"2026-03-15","title":"Cardo demo ride with Big Bad Bikes","kind":"Event","text":"Demo at the Big Bad Bikes warehouse then a ride to Big Rock Dirt Park for training with intercom feedback."}
-{"date":"2026-03-21","end":"2026-03-22","title":"Wild Coorg","kind":"Tour","text":"About 200 km of dirt on day one, 130 km on day two; two slots reopened a week before."}
-{"date":"2026-04-25","end":"2026-04-26","title":"Adventure Fest at Wild Rock Outdoors","kind":"Event","text":"With GMan Rides; over 30 people; skills, trail rides, talks, BBQ and camping."}
-{"date":"2026-05-08","title":"Jiffy (first Friday edition)","kind":"Tour","text":"New Kanakapura route, 50+ km loop, early meetup with breakfast."}
-{"date":"2026-05-30","title":"NOROADS 100K","kind":"Tour","text":"Clear blue skies and heat through the day, rain on the way back to the city."}
-{"date":"2026-06-06","title":"Jiffy (second edition of the new route)","kind":"Tour","text":"Hotter than expected; steep climbs, loose sandy descents, rocky sections, deep ruts."}
-{"date":"2026-06-07","title":"Cardo demo ride and Big Rock training","kind":"Event","text":"Sunday ride from Big Bad Bikes."}
-{"date":"2026-06-13","end":"2026-06-14","title":"Wild Chikmagalur","kind":"Tour","text":"Same route as February, a different stay because of the larger group."}
-{"date":"2026-06-20","title":"Jiffy for Royal Enfield HSR Unwind riders","kind":"Event","text":"About 10 Himalayan and Scram riders hosted on the Jiffy trails."}
-{"date":"2026-07-29","title":"NOROADS Academy session 1","kind":"Training","text":"First weekly practice at Wild Rock Moto Park, 7 am."}
-{"date":"2026-09-12","end":"2026-09-13","title":"Wild Kabini","kind":"Tour","text":"300+ km of forests, channel tracks, farmland and rural backroads along the Kaveri. Done by 15 Sep."}
-{"date":"2026-11-14","end":"2026-11-15","title":"Wild Coorg","kind":"Tour","text":"Announced 13 Oct in the November calendar."}
-{"date":"2026-11-21","title":"NOROADS 100K","kind":"Tour","text":"November calendar, announced 13 Oct."}
-{"date":"2026-07-18","title":"BigRock Dirt Park Members' Day","kind":"Event","text":"The Big Bad Bikes stall was there; members could bring guests."}
-{"date":"2026-08-23","title":"NOROADS For Her","kind":"Event","text":"Women-only half-day off-road at Wild Rock Outdoors, Rs 3,690 per rider."}
-{"date":"2026-08-28","end":"2026-08-30","title":"BigRock Tusker Trail (Bengaluru to Masinagudi)","kind":"Event","text":"Four from the group riding."}
-{"date":"2026-09-05","title":"NOROADS 100K (called off)","kind":"Tour","text":"Called off on 19 Aug for a personal reason of the organiser."}
-{"date":"2026-09-26","title":"Jiffy at Motofarm","kind":"Tour","text":"Done by 28 Sep: 40+ km around Kanakapura, start and end at Motofarm."}
-{"date":"2026-09-19","end":"2026-09-20","title":"DirtCode 2.0 enduro festival","kind":"Event","text":"At Sanctity Ferme, Shoolagiri; posted by a member."}
+{"date": "2026-01-24", "end": "2026-01-26", "title": "Wild Hampi", "kind": "Tour", "text": "Three days, six riders, Rs 14,990. Farm tracks, hillocks, windmills, Central Karnataka. Inner Circle exclusive tour. First ride of 2026."}
+{"date": "2026-02-21", "end": "2026-02-22", "title": "Wild Chikmagalur", "kind": "Tour", "text": "Two days, all new track into the Western Ghats foothills."}
+{"date": "2026-02-28", "title": "NOROADS 100K", "kind": "Tour", "text": "Bone dry, loose sand on top of the tracks. Hydration support praised by a rider."}
+{"date": "2026-03-07", "title": "Jiffy", "kind": "Tour", "text": "Quick half-day adventure near Kanakapura (listed on the Feb-Mar calendar)."}
+{"date": "2026-03-15", "title": "Cardo demo ride with Big Bad Bikes", "kind": "Event", "text": "Demo at the Big Bad Bikes warehouse then a ride to Big Rock Dirt Park for training with intercom feedback."}
+{"date": "2026-03-21", "end": "2026-03-22", "title": "Wild Coorg", "kind": "Tour", "text": "About 200 km of dirt on day one, 130 km on day two; two slots reopened a week before."}
+{"date": "2026-04-25", "end": "2026-04-26", "title": "Adventure Fest at Wild Rock Outdoors", "kind": "Event", "text": "With GMan Rides; over 30 people; skills, trail rides, talks, BBQ and camping."}
+{"date": "2026-05-08", "title": "Jiffy (first Friday edition)", "kind": "Tour", "text": "New Kanakapura route, 50+ km loop, early meetup with breakfast."}
+{"date": "2026-05-30", "title": "NOROADS 100K", "kind": "Tour", "text": "Clear blue skies and heat through the day, rain on the way back to the city."}
+{"date": "2026-06-06", "title": "Jiffy (second edition of the new route)", "kind": "Tour", "text": "Hotter than expected; steep climbs, loose sandy descents, rocky sections, deep ruts."}
+{"date": "2026-06-07", "title": "Cardo demo ride and Big Rock training", "kind": "Event", "text": "Sunday ride from Big Bad Bikes."}
+{"date": "2026-06-13", "end": "2026-06-14", "title": "Wild Chikmagalur", "kind": "Tour", "text": "Same route as February, a different stay because of the larger group."}
+{"date": "2026-06-20", "title": "Jiffy for Royal Enfield HSR Unwind riders", "kind": "Event", "text": "About 10 Himalayan and Scram riders hosted on the Jiffy trails."}
+{"date": "2026-07-29", "title": "NOROADS Academy session 1", "kind": "Training", "text": "First weekly practice at Wild Rock Moto Park, 7 am."}
+{"date": "2026-09-12", "end": "2026-09-13", "title": "Wild Kabini", "kind": "Tour", "text": "300+ km of forests, channel tracks, farmland and rural backroads along the Kaveri. Done by 15 Sep."}
+{"date": "2026-11-14", "end": "2026-11-15", "title": "Wild Coorg", "kind": "Tour", "text": "Post-monsoon: tracks overgrown and barely visible in places, loose earth and gravel, dust, rear wheels sliding. Recap posted 16 Nov. Last spot was advertised on 5 Nov."}
+{"date": "2026-11-21", "title": "NOROADS 100K", "kind": "Tour", "text": "Promoted on 11 and 19 Nov. No recap is in the chat."}
+{"date": "2026-07-18", "title": "BigRock Dirt Park Members' Day", "kind": "Event", "text": "The Big Bad Bikes stall was there; members could bring guests."}
+{"date": "2026-08-23", "title": "NOROADS For Her", "kind": "Event", "text": "Women-only half-day off-road at Wild Rock Outdoors, Rs 3,690 per rider."}
+{"date": "2026-08-28", "end": "2026-08-30", "title": "BigRock Tusker Trail (Bengaluru to Masinagudi)", "kind": "Event", "text": "Four from the group riding."}
+{"date": "2026-09-05", "title": "NOROADS 100K (called off)", "kind": "Tour", "text": "Called off on 19 Aug for a personal reason of the organiser."}
+{"date": "2026-09-26", "title": "Jiffy at Motofarm", "kind": "Tour", "text": "Done by 28 Sep: 40+ km around Kanakapura, start and end at Motofarm."}
+{"date": "2026-09-19", "end": "2026-09-20", "title": "DirtCode 2.0 enduro festival", "kind": "Event", "text": "At Sanctity Ferme, Shoolagiri; posted by a member."}
+{"date": "2026-11-05", "title": "Hampi recce", "kind": "Recce", "text": "The organiser rode on from Hospet to finish a recce of the Hampi tracks on his way home from the north (5 Nov)."}
+{"date": "2026-11-12", "title": "Bikers' Backyard weekly Friday catch-up", "kind": "Event", "text": "A weekly Friday morning meet that the organiser shared invitations for on 5 and 12 Nov and 17 Dec."}
+{"date": "2026-11-20", "title": "Motoverse show at Palace Grounds", "kind": "Event", "text": "Members talked about a Honda adventure bike and a Cardo stall at the show; some bike launch details were said to follow it."}
+{"date": "2026-12-15", "title": "Bespoke Hampi (recap posted)", "kind": "Tour", "text": "Three days of dirt through Central Karnataka for a private group; farmland, windmills, forest and hilltop views. The dates are not stated in the post."}
+{"date": "2026-12-20", "title": "Bespoke 100K", "kind": "Tour", "text": "The 100K track run as a private tour for two first-time riders with the crew: four in all, at their own pace; both finished the full distance."}
+{"date": "2026-12-25", "end": "2026-12-26", "title": "Wild Chikmagalur", "kind": "Tour", "text": "The last tour of 2026, Friday and Saturday: 300+ km of dirt, water crossings and forest tracks; same track as February. Interest was checked on 26 Nov, the post went out on 30 Nov and in Updates on 1 Dec."}

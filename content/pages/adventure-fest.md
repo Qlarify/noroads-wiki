@@ -7,7 +7,7 @@ keywords: adventure fest|gman|wild rock outdoors|for her
 verified: 2026-08-20
 ---
 ## Adventure Fest, 25 to 26 Apr 2026
-Hosted at Wild Rock Outdoors on Kanakapura Bypass Road, about 30 minutes from JP Nagar, with Gauthaman Ramesh (GMan Rides) leading the coaching. It began as an idea on 6 Mar for an overnight training and camping weekend. The 7 Apr announcement lists drills with slides, turns, obstacles and jump basics; a partner experience; riding challenges with prizes; an evening talk show; BBQ and bonfire; twin-sharing tents; a riverside trail ride on day 2; all meals; a paramedic.
+Hosted at Wild Rock Outdoors on Kanakapura Bypass Road, about 30 minutes from JP Nagar, with the coach from GMan Rides leading the coaching. It began as an idea on 6 Mar for an overnight training and camping weekend. The 7 Apr announcement lists drills with slides, turns, obstacles and jump basics; a partner experience; riding challenges with prizes; an evening talk show; BBQ and bonfire; twin-sharing tents; a riverside trail ride on day 2; all meals; a paramedic.
 
 Cost: Rs 7,990 for the rider and Rs 3,990 for a partner. The 2 May recap says over 30 people came.
 

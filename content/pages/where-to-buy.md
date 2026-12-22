@@ -7,7 +7,7 @@ keywords: fynx|bikegear|fc moto|big bad bikes|thailand|orion|import|customs|dhl|
 verified: 2026-10-21
 ---
 ## Bengaluru
-- **Fynx Moto** (store manager Rafa): offroad gear, stocks Leatt. Named several times (2 Jul 2026, 9 Aug 2026).
+- **Fynx Moto** (the store manager is named by members): offroad gear, stocks Leatt. Named several times (2 Jul 2026, 9 Aug 2026).
 - **Big Bad Bikes:** official Cardo importer; discounted stock now and then, store purchase only (21 Apr 2026).
 - **Orion Motors:** had Leatt 5.5 and Alpinestars Corozal boots in several sizes in July 2026 (31 Jul).
 - **Ducati Richmond Road:** a size 9 Tech 7 at 40 percent off (19 Jul 2026).

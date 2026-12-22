@@ -3,9 +3,9 @@ title: Boots
 section: gear
 summary: Enduro, adventure and touring boots members use, with prices as quoted and the certification and import issues behind them.
 hazards: BIS certification limits what is sold officially. Members often buy abroad.
-dates: 2026-04-19..2026-04-20,2026-07-01..2026-07-03,2026-09-17..2026-09-23,2026-09-29..2026-10-01
-keywords: boots|boot|tech 7|tech 3|corozal|raida|wanderer|forma|leatt 5|drystar
-verified: 2026-09-30
+dates: 2026-04-19..2026-04-20,2026-07-01..2026-07-03,2026-09-17..2026-09-23,2026-09-29..2026-10-01,2026-11-15..2026-11-16,2026-12-16..2026-12-17
+keywords: boots|boot|tech 7|tech 3|corozal|raida|wanderer|forma|leatt 5|drystar|boots
+verified: 2026-12-16
 ---
 ## Alpinestars Tech 7 and the group buy
 On 2 Jul 2026 the organiser said the Alpinestars boots were homologated and awaiting stock; the expected price for the Enduro Drystar Tech 7 was "about 60K", and he would put up a group buy through Big Bad Bikes when stock dates were known. On 22 Sep 2026 he updated: delays continued, expected end of month but now possibly November or December. His practical options: pick up what is available here, such as the Raida Trailcraft V2; get a pair from someone flying in from abroad; or wait. A member got a pair of Tech 3 for about 80 USD abroad.
@@ -28,3 +28,6 @@ Very small and very large sizes are scarce: people asked for size 5 (22 Jul), UK
 
 ## Care
 Renewrite re-did a 15-year-old pair of Alpinestars shoes with new zips, leather shift pad and glue (29 Sep 2026).
+
+## Update, 16 Dec 2026
+A member who bought the Raida V2 said that after one or two rides the boots feel good and flex enough to walk in on the trail; size was the main reason to choose an Indian brand over foreign ones. Another member said touring plus light off-road use is the fair description of the Corozal V2. A member who bought a pair of touring and trail boots from another member's group post on 15 Nov said it was "more inclined to touring".

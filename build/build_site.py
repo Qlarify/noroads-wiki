@@ -126,7 +126,7 @@ def layout(title, body, base, desc="", section=None):
 <form class="search" action="{base}search.html" role="search"><input type="search" name="q" placeholder="Search the notes" aria-label="Search"><button>Go</button></form></div>
 <nav class="nav">{nav}<a href="{base}timeline.html">Timeline</a><a href="{base}gallery/index.html">Gallery</a></nav></header>
 <main>{body}</main>
-<footer><p>Written from what members said in three NOROADS WhatsApp groups, up to 21 Oct 2026. Names are first names only; no phone numbers; no sale contacts. Prices, permits and fines go stale: check before you ride.</p>
+<footer><p>Written from what members said in three NOROADS WhatsApp groups, up to 22 Dec 2026. Members appear as "a member"; only the organiser, Arvind, is named. No phone numbers; no sale contacts. Prices, permits and fines go stale: check before you ride.</p>
 <p><a href="{base}about.html">About these notes and how to suggest a change</a></p></footer>
 <script src="{base}assets/site.js"></script></body></html>"""
 
@@ -144,7 +144,7 @@ def media_for(meta, limit=12):
         if ".." in part: a, b = part.strip().split(".."); ranges.append((a, b))
     if not ranges: return []
     sel = [d for d in sorted(done, key=lambda x: x["t"]) if any(a <= d["t"][:10] <= b for a, b in ranges)]
-    return sorted(sel, key=lambda d: (d["sender"] not in ("Arvind", "Zeeshan"), d["t"]))  # organiser's posts first
+    return sorted(sel, key=lambda d: (d["sender"] != "Arvind", d["t"]))  # organiser's posts first
 def thumbs(items, base, limit=12):
     ph = [d for d in items if d["kind"] == "photo"][:limit]; vd = [d for d in items if d["kind"] == "video"][:3]
     h = ""
@@ -210,30 +210,9 @@ for s, t, d in SECTIONS:
     inner = f"<h1>{esc(t)}</h1><p class='lede'>{esc(d)}</p><ul class='cards'>"
     for p in ps:
         inner += f'<li><a href="{p["slug"]}.html"><strong>{esc(p["title"])}</strong><span>{esc(p["summary"])}</span></a></li>'
-    if s == "glossary": inner += '<li><a href="people.html"><strong>Who is who</strong><span>Contributors by first name.</span></a></li>'
     if s == "events": inner += '<li><a href="../timeline.html"><strong>Timeline of tours and events</strong><span>Every dated tour and event in one list.</span></a></li>'
     inner += "</ul>"
     write(f"{s}/index.html", layout(t, inner, "../", d, s))
-
-# ---------- people (first names only)
-ROLES = {"Arvind": "Organiser and lead guide of NOROADS tours.", "Zeeshan": "Group member; keeps the archive these notes come from.",
-         "Gauthaman": "Coach (GMan Rides) who led the Adventure Fest training.", "Muthu": "Wild Rock Outdoors and Moto Park contact for practice sessions."}
-cnt = collections.Counter(); first = {}
-for k in GROUPS:
-    for l in open(f"{WORK}/{k}.jsonl"):
-        r = json.loads(l)
-        if r["sender"] != "a member" and r["text"]: cnt[r["sender"]] += 1; first.setdefault(r["sender"], r["t"][:10])
-items_by = collections.Counter()
-for i in places:
-    for nm in re.split(r",| and ", i["who"]):
-        nm = nm.strip()
-        if nm and nm not in ("a member", "others"): items_by[nm] += 1
-inner = '<p class="crumb"><a href="index.html">Glossary</a></p><h1>Who is who</h1><p class="lede">Contributors by first name, only where the chat itself shows who wrote a message. Most members are not named here: where the source does not tie a message to a name, the notes say "a member".</p><ul class="cards">'
-for nm, n in sorted(cnt.items(), key=lambda kv: -kv[1]):
-    if nm in ("Unknown",) or not (nm.isascii() and nm.isalpha() and len(nm) >= 3): continue
-    inner += f'<li><a><strong>{esc(nm)}</strong><span>{esc(ROLES.get(nm, "Group member."))} {n} messages in these groups, first seen {dfmt(first[nm])}. {items_by[nm]} Places guide items.</span></a></li>'
-inner += "</ul>"
-write("glossary/people.html", layout("Who is who", inner, "../", "Contributors by first name", "glossary"))
 
 # ---------- timeline
 LINKS = [("hampi","wild-hampi"),("chikmagalur","wild-chikmagalur"),("100k","hundred-k"),("jiffy","jiffy"),("coorg","wild-coorg"),("kabini","wild-kabini"),("adventure fest","adventure-fest"),("for her","adventure-fest"),("cardo","cardo-demo-rides"),("academy","academy")]
@@ -254,7 +233,7 @@ write("timeline.html", layout("Timeline", inner, "", "Tours and events by date")
 # ---------- gallery
 bymo = collections.OrderedDict()
 for d in sorted(done, key=lambda x: x["t"]): bymo.setdefault(d["t"][:7], []).append(d)
-inner = '<h1>Gallery</h1><p class="lede">Photos and clips posted by the organisers, by month. Members\' own photos are not on the site yet: they need each rider\'s ok first.</p><ul class="cards">'
+inner = '<h1>Gallery</h1><p class="lede">Photos and clips from the groups, by month.</p><ul class="cards">'
 for m, ds in bymo.items():
     inner += f'<li><a href="{m}.html"><strong>{MONTHS[int(m[5:])-1]} {m[:4]}</strong><span>{sum(1 for x in ds if x["kind"]=="photo")} photos, {sum(1 for x in ds if x["kind"]=="video")} videos</span></a></li>'
 inner += "</ul>"
@@ -265,7 +244,7 @@ for m, ds in bymo.items():
     write(f"gallery/{m}.html", layout(f"Gallery {m}", inner, "../", "Photos"))
 
 # ---------- about, home, search, 404
-write("about.html", layout("About", '<h1>About these notes</h1><p>This is a field-notes wiki written from three NOROADS WhatsApp groups: Inner Circle, Updates and Academy. Messages run to 21 Oct 2026. Photos and clips are from the organisers.</p><h2>What is left out</h2><ul><li>Phone numbers and contact details of people, including on for-sale posts.</li><li>Personal, family, health and money talk, and arguments.</li><li>Members\' own photos until each rider says yes.</li></ul><h2>Suggest a change</h2><p>Tell the organiser in the group, with the page name. Every page shows a last verified date; prices, permits and fines go stale fast. Where two members disagreed, the page says so.</p><p>This site asks search engines not to list it.</p>', "", "About"))
+write("about.html", layout("About", '<h1>About these notes</h1><p>This is a field-notes wiki written from three NOROADS WhatsApp groups: Inner Circle, Updates and Academy. Messages run to 22 Dec 2026. Photos and clips are from the groups; nothing personal is shown.</p><h2>What is left out</h2><ul><li>Phone numbers and contact details of people, including on for-sale posts.</li><li>Personal, family, health and money talk, and arguments.</li><li>Members\' names: every member shows as "a member".</li></ul><h2>Suggest a change</h2><p>Tell the organiser in the group, with the page name. Every page shows a last verified date; prices, permits and fines go stale fast. Where two members disagreed, the page says so.</p><p>This site asks search engines not to list it.</p>', "", "About"))
 write("search.html", layout("Search", '<h1>Search</h1><form class="search big" onsubmit="return false"><input id="q" type="search" placeholder="e.g. Kabini, boots, permit" autofocus></form><ul id="res" class="cards"></ul><p id="msg" class="note"></p>', "", "Search the notes"))
 write("404.html", layout("Not found", '<h1>Not found</h1><p>That page is not here. Try the <a href="index.html">home page</a> or search.</p>', "", ""))
 tot_pages = len(pages)
