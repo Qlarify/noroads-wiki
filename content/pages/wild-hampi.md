@@ -1,0 +1,27 @@
+---
+title: Wild Hampi
+section: trails
+summary: Three-day guided tour through the dry lands of Central Karnataka. Ran 24 to 26 Jan 2026 with six riders.
+best: Cooler months. The organiser said the route "can get real hot real soon".
+hazards: Heat later in the year; one rider reported a highside on day 2.
+dates: 2026-01-24..2026-01-27
+keywords: hampi
+verified: 2026-01-27
+---
+## What it is
+A guided Inner Circle tour, announced on 25 Dec 2025 as the first NOROADS ride of 2026, an all new route, limited to six slots. Details followed on 26 Dec 2025 with an itinerary PDF.
+
+## The numbers (26 Dec 2025)
+- Dates: Saturday to Monday, 24 to 26 Jan 2026.
+- Cost: Rs 14,990. Six riders only.
+- Included: lead and sweep rider, 3-star or equivalent stays, all meals, a snack pack (ORS, chikki, wafers), merch (cap, lanyard, stickers), a trained paramedic and first aid, tools and spares support.
+- Not included: fuel, personal insurance and damages.
+
+## The terrain
+Farm tracks, surprise hillocks, windmills, forests and villages under big Central Karnataka skies (26 Dec 2025). The recap on 27 Jan called it rhythm, not difficulty: long stretches, quiet villages and trails that keep unfolding.
+
+## During the ride (25 Jan 2026)
+The organiser posted photos on day 2 and a "today's highlight" picture that evening. One rider said he highsided and another bike "gave a stamp of approval"; knee braces got praise and no physical damage was reported. These are rider messages, one source each.
+
+## Afterwards
+In February a member asked about KLX for multi-day rides and was pointed to two riders who did "the recent hampi 3 day rides on the KLX" (4 Feb 2026). See [[bikes-kawasaki-klx|KLX notes]].

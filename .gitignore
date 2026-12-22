@@ -1,0 +1,13 @@
+# Raw message extracts live outside this repo (digitinize-assistant/data/noroads-site-work, gitignored there).
+# Never commit them.
+*.jsonl
+!content/places.jsonl
+!content/events.jsonl
+data/
+work/
+raw/
+media-manifest.json
+*.sqlite
+*.db
+__pycache__/
+.DS_Store
