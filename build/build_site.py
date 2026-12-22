@@ -143,8 +143,16 @@ def media_for(meta, limit=12):
     for part in meta.get("dates", "").split(","):
         if ".." in part: a, b = part.strip().split(".."); ranges.append((a, b))
     if not ranges: return []
-    sel = [d for d in sorted(done, key=lambda x: x["t"]) if any(a <= d["t"][:10] <= b for a, b in ranges)]
-    return sorted(sel, key=lambda d: (d["sender"] != "Arvind", d["t"]))  # organiser's posts first
+    # One list per date range (organiser's posts first), then taken in turns, so every run on the page gets
+    # its share of photos and videos - a cap of 12 used to fill up with the first range only (22 Dec fix).
+    per = [sorted([d for d in done if a <= d["t"][:10] <= b], key=lambda d: (d["sender"] != "Arvind", d["t"])) for a, b in ranges]
+    out = []
+    for kind in ("photo", "video"):
+        lists = [[d for d in l if d["kind"] == kind] for l in per]
+        while any(lists):
+            for l in lists:
+                if l: out.append(l.pop(0))
+    return out
 def thumbs(items, base, limit=12):
     ph = [d for d in items if d["kind"] == "photo"][:limit]; vd = [d for d in items if d["kind"] == "video"][:3]
     h = ""

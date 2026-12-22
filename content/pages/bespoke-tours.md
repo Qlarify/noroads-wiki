@@ -2,7 +2,7 @@
 title: Bespoke tours
 section: trails
 summary: Private tours the NOROADS crew builds for a group: Ladakh, Malnad, Hampi and the 100K track.
-dates: 2026-08-17..2026-08-27,2026-12-15..2026-12-22
+dates: 2026-08-17..2026-08-24,2026-08-25..2026-08-27,2026-12-15..2026-12-15,2026-12-21..2026-12-22
 keywords: bespoke
 verified: 2026-12-21
 ---
