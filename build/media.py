@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Step 2. Web copies of the organiser's photos and videos into site/media/.
 - photos: max 1600 px long side, JPEG q78, EXIF/GPS stripped; 480 px thumbnail
-- videos: 720p H.264 + AAC, faststart, each under 24 MB, metadata stripped; poster frame
-- skipped: stickers, animated gifs, files under 20 KB, exact duplicates (sha256), sale posts, screenshots,
+- videos: 720p H.264, no sound (nobody has checked what people say in them), faststart, each under 24 MB, metadata stripped; poster frame
+- skipped: stickers, animated gifs, files under 20 KB, exact duplicates (sha256), the same picture sent twice (looks the same), sale posts, screenshots,
   documents, and anything listed in WORK/media-exclude.json (personal items found in the manual review)
 - v2: members' photos and videos are included (Zeeshan, 22 Dec 2026: publish anyway)
 - re-runnable: a file already converted is skipped; files not yet copied from the phone are
@@ -48,7 +48,7 @@ def video(src, h):
     def run(crf, maxrate=None):
         cmd = [FFMPEG, "-y", "-v", "error", "-i", src, "-map_metadata", "-1", "-vf", "scale=-2:'min(720,ih)'",
                "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-pix_fmt", "yuv420p",
-               "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart"]
+               "-an", "-movflags", "+faststart"]
         if maxrate: cmd += ["-maxrate", maxrate, "-bufsize", "2M"]
         cmd += [dst + ".tmp.mp4"]
         subprocess.run(cmd, check=True)
@@ -123,5 +123,32 @@ for mid in list(man):
                 f = f"{OUT}/{d}/{v['file']}.{ext}"
                 if os.path.exists(f): os.remove(f)
         man[mid] = dict(status="skipped", why="personal (manual review)"); stats["skipped_excluded"] += 1
+
+# the same picture sent twice (WhatsApp re-packs it, so the bytes differ): keep the first
+def look(f, kind):
+    im = Image.open(f"{OUT}/{'vid' if kind == 'video' else 'thumb'}/{f}.jpg").convert("L").resize((17, 16)); d = list(im.tobytes())
+    return "%064x" % sum((d[r * 17 + c] > d[r * 17 + c + 1]) << (r * 16 + c) for r in range(16) for c in range(16))
+def seconds(f):
+    return float(subprocess.run([FFMPEG.replace("ffmpeg", "ffprobe"), "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", f"{OUT}/vid/{f}.mp4"],
+                                capture_output=True, text=True).stdout or 0)
+kept = []
+for mid in sorted((k for k, v in man.items() if v.get("status") == "done"), key=lambda k: (man[k]["t"], k)):
+    v = man[mid]
+    if "look" not in v: v["look"] = look(v["file"], v["kind"])
+    if v["kind"] == "video" and "secs" not in v: v["secs"] = seconds(v["file"])
+    twin = next((k for k in kept if man[k]["kind"] == v["kind"] and man[k]["file"] != v["file"] and bin(int(man[k]["look"], 16) ^ int(v["look"], 16)).count("1") <= 24   # measured 22 Dec: doubles 0-16, different pictures 50+
+                 and abs(man[k].get("secs", 0) - v.get("secs", 0)) <= 0.3), None)
+    if not twin: kept.append(mid); continue
+    for d, ext in (("img", "jpg"), ("thumb", "jpg"), ("vid", "mp4"), ("vid", "jpg")):
+        f = f"{OUT}/{d}/{v['file']}.{ext}"
+        if os.path.exists(f): os.remove(f)
+    man[mid] = dict(status="skipped", why="duplicate", of=twin, hash=v["hash"]); stats["skipped_duplicate"] += 1
+
+# whatever is not on the list of kept media leaves the public folder (a file with no page still opens by its link)
+listed = {v["file"] for v in man.values() if v.get("status") == "done"}
+stats["removed_not_listed"] = 0
+for d in ("img", "thumb", "vid"):
+    for f in os.listdir(f"{OUT}/{d}"):
+        if f.split(".")[0] not in listed: os.remove(f"{OUT}/{d}/{f}"); stats["removed_not_listed"] += 1
 json.dump(man, open(MANIFEST, "w"))
 print(json.dumps(stats, indent=1))
