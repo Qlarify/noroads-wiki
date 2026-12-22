@@ -16,7 +16,7 @@ Members said: carry a hard copy; Karnataka is not well integrated with Vahan flo
 Motorcycles are not allowed on the Narnaul to Ambala expressway; the maps line through it is wrong (1 Oct 2026). Cameras with a 60 km/h limit were reported between Mandi and Manali, with e-challans (1 Oct 2026).
 
 ## Permits
-An ITBP permit post sits on the road toward Lipcha La: stop, hand over your documents at the post, take a pass to the top, return it and collect your licence on the way down (14 Oct 2026).
+An ITBP permit post sits on the road toward Lipcha La: 30 to 35 minutes with driving licence, Aadhaar and details; you get a card to carry and return, and your licence comes back when you hand it in (14 Oct 2026). Shipki La needs a similar process: an Army checkpost halfway takes registration and ID, then an ITBP post issues a pass (14 Oct 2026). Flag meetings happen at Shipki La, not at Lipcha La, as the organiser understood it.
 
 ## Forest checkposts (2 to 4 Oct 2026)
 Several members reported being turned back at a Karnataka forest checkpost, in one case after an influencer's location tag drew the forest department's attention. Their tips: be polite, go slow, no revving or stunts. One member suggested the forest department collect ID and use cameras instead of banning all bikes. See [[places-karnataka-forests]].

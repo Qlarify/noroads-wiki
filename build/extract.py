@@ -31,20 +31,45 @@ def sender_phone(jid_row):
         return lid2phone.get(raw) or ("lid:" + user)
     return user
 
-# build phone -> name by joining messages with segments on (time, text start)
+# build sender -> name by joining messages with the named archives on (time, text start).
+# Sources, in order: the assistant archive's speaker labels, then the live archive (WhatsApp display names).
 def seg_key(at, text): return (at, (text or "")[:40])
-segs = {}
-for src in (g["src"] for g in GROUPS.values()):
-    for at, spk, text in adb.execute("select at,speaker,text from segments where source_id=?", (src,)):
-        segs[seg_key(at, text)] = spk
-names = {}   # phone -> name
+def load_live(key):
+    p = f"{WORK}/live-{key}.jsonl"
+    return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
+srcmaps = {"assistant.db": {}, "live-archive": {}}
+for key, g in GROUPS.items():
+    for at, spk, text in adb.execute("select at,speaker,text from segments where source_id=?", (g["src"],)):
+        srcmaps["assistant.db"][seg_key(at, text)] = spk
+    for r in load_live(key):
+        srcmaps["live-archive"][seg_key(r["at"], r["text"])] = r["speaker"]
+names = {}      # sender key (phone or lid) -> first-name source dict
+namemap = {}    # private: sender key -> {names: {label: n}, sources: [..]}
 for g in GROUPS.values():
     for ts, jr, txt, fm in mdb.execute("select timestamp,sender_jid_row_id,text_data,from_me from message where chat_row_id=? and text_data is not null", (g["chat"],)):
-        spk = segs.get(seg_key(iso(ts), txt))
-        if spk and not spk.startswith("+") and not fm:
-            ph = sender_phone(jr)
-            if ph: names.setdefault(ph, spk)
-print("phone->name resolved:", len(names))
+        if fm: continue
+        ph = sender_phone(jr)
+        if not ph: continue
+        for sname, mp in srcmaps.items():
+            spk = mp.get(seg_key(iso(ts), txt))
+            if spk and not spk.startswith("+") and spk.lower() != "unknown":
+                e = namemap.setdefault(ph, {"labels": {}, "sources": set()})
+                e["labels"][spk] = e["labels"].get(spk, 0) + 1; e["sources"].add(sname)
+# certainty: use a name only if every matched label for that sender has the same first name
+def first_name_(n):
+    n = re.sub(r"[^\w\s.'-]", " ", n, flags=re.U).strip(); n = re.sub(r"\b\d[\d\s]*\b", " ", n).strip()
+    return n.split()[0].capitalize() if n.split() else None
+for ph, e in namemap.items():
+    fns = {first_name_(l) for l in e["labels"]} - {None}
+    if len(fns) == 1: names[ph] = max(e["labels"], key=e["labels"].get)
+    else: e["conflict"] = sorted(fns)
+manual = json.load(open(f"{WORK}/name-map-manual.json")) if os.path.exists(f"{WORK}/name-map-manual.json") else {}
+for jrow, e in manual.items():
+    k = sender_phone(int(jrow))
+    if k: names[k] = e["name"]; namemap.setdefault(k, {"labels": {}, "sources": set()})["sources"].add("in-chat evidence"); namemap[k]["labels"][e["name"]] = 1
+print("senders with a certain name:", len(names), "| conflicts:", sum(1 for e in namemap.values() if e.get("conflict")))
+json.dump({k: dict(labels=v["labels"], sources=sorted(v["sources"]), conflict=v.get("conflict")) for k, v in namemap.items()},
+          open(f"{WORK}/name-map.json", "w"), ensure_ascii=False, indent=1)
 
 def name_for(phone, from_me):
     if from_me: return "Zeeshan"
@@ -88,14 +113,20 @@ for key, g in GROUPS.items():
         if r["text"] or fp:
             rows.append(r)
         last = max(last, ts)
-    # tail from the assistant DB, text only, newer than the phone backup
+    # tail (after the phone backup ends, up to 21 Oct 2026): live archive if present, else the assistant DB; text only
     n_tail = 0
-    for at, spk, text in adb.execute("select at,speaker,text from segments where source_id=? order by idx", (g["src"],)):
+    live = load_live(key)
+    tail = [(r["at"], r["speaker"], r["text"]) for r in live] if live else \
+        list(adb.execute("select at,speaker,text from segments where source_id=? order by idx", (g["src"],)))
+    for at, spk, text in sorted(tail):
         dt = datetime.datetime.fromisoformat(at).replace(tzinfo=IST)
         ms = int(dt.timestamp()*1000)
-        if ms > last:
-            nm = "a member" if spk.startswith("+") else (first_name(spk) or "a member")
+        if re.match(r"\[(image|video|audio|sticker|document)", text or ""): continue  # placeholders from the live link
+        if ms > last and at < "2026-10-22":
+            if spk.startswith("+"): nm = first_name(names.get(spk[1:], "")) or "a member"
+            elif spk.lower() == "unknown": nm = "a member"
+            else: nm = first_name(spk) or "a member"
             rows.append(dict(id=f"{key}-s{n_tail}", ts=ms, t=at, sender=nm, text=scrub(text), mtype=0)); n_tail += 1
     with open(f"{WORK}/{key}.jsonl", "w") as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print(key, len(rows), "rows,", n_tail, "from assistant DB tail")
+    print(key, len(rows), "rows,", n_tail, "from the tail")

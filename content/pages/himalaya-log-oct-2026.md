@@ -15,10 +15,14 @@ Each line is from the organiser's own posts unless noted.
 
 ## Himachal and Spiti
 - **3 Oct:** Chandigarh to Mandi took nearly five hours instead of three. Many planned dirt tracks have become tarmac. Then valley roads to Baijnath and Palampur, over a rarely used pass to Chamba and Bairagarh; about 600 km in three days.
-- **6 Oct:** Sach Pass, very quiet even on a long weekend; evening in Losar at about 3 degrees.
-- **8 Oct:** an engine temperature warning near Kaza; a leak sealed with M-Seal and coolant topped up.
-- **10 Oct:** Spiti tracks near Demul and Kaza, chains cleaned and lubed.
-- **11 Oct:** Nako, the coldest day yet. **14 Oct:** a puncture at Tabo fixed at a garage in Harling, then the ITBP permit post near the Tibetan border.
-- **18 Oct:** Kishtwar side, -4 degrees, bike jump started. **20 Oct:** Gulmarg. **21 Oct:** Pooh, Rupa, Chitkul.
+- **4 to 6 Oct:** Sach Pass, very quiet even on a long weekend; after Killar the first tarmac felt riskier than the dirt cliffside road. A night and an extra rest day at Gemur, then Koksar, Batal and Kunzum to Losar (about 3 degrees that night).
+- **7 to 8 Oct:** Chicham Bridge and lunch in Kibber, then the bike shut off two km into a track. Back at Kaza: a leak at the water pump pipe sealed with M-Seal, coolant refilled, fan working. Next day the same track ridden, with a loop on no map and blue sheep.
+- **9 to 10 Oct:** Langza, Hikkim, Komic and a wild track to Demul (village homestay), then Mud, a riverside track along the Pin river, Dhankar and Tabo.
+- **11 to 12 Oct:** Harling garage for a puncture, Gue Monastery, the ITBP permit post at Lipcha La, then Nako (the coldest day yet).
+- **13 Oct:** a solo day: Hango detour, then Shipki La on the Tibetan border, ending in Pooh.
+- **15 to 16 Oct:** Rupa and the Chitkul road, a cold night in Chitkul with dinner at Mickey's, then down toward Theog and two rest days.
+- **18 Oct:** Kishtwar side, -4 degrees, bike jump started. **20 Oct:** Gulmarg.
+
+Lessons he drew himself: keep warm layers reachable, plan one day at a time, avoid night riding and check the auxiliary lights, and pressurise the chain-lube can at a petrol bunk.
 
 The practical items from these posts are filed in the [[places-spiti|Spiti]], [[places-himachal|Himachal]] and [[places-rajasthan|Rajasthan]] places guides.

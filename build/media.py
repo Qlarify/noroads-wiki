@@ -2,12 +2,13 @@
 """Step 2. Web copies of the organiser's photos and videos into site/media/.
 - photos: max 1600 px long side, JPEG q78, EXIF/GPS stripped; 480 px thumbnail
 - videos: 720p H.264 + AAC, faststart, each under 24 MB, metadata stripped; poster frame
-- skipped: stickers, animated gifs, files under 20 KB, exact duplicates (sha256), sale posts,
-  anything not sent by the organiser or the archive owner (members' own photos wait for consent)
+- skipped: stickers, animated gifs, files under 20 KB, exact duplicates (sha256), sale posts, screenshots,
+  documents, and anything listed in WORK/media-exclude.json (personal items found in the manual review)
+- v2: members' photos and videos are included (Zeeshan, 22 Dec 2026: publish anyway)
 - re-runnable: a file already converted is skipped; files not yet copied from the phone are
   counted as 'pending' and picked up on the next run.
 Writes WORK/media-manifest.json (raw, not committed) and site/media/ (the web copies)."""
-import json, os, sys, hashlib, subprocess, re, shutil
+import json, os, sys, collections, hashlib, subprocess, re, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 from config import *
 from PIL import Image, ImageOps
@@ -16,10 +17,10 @@ OUT = f"{SITE}/media"
 os.makedirs(f"{OUT}/img", exist_ok=True); os.makedirs(f"{OUT}/thumb", exist_ok=True); os.makedirs(f"{OUT}/vid", exist_ok=True)
 MANIFEST = f"{WORK}/media-manifest.json"
 man = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
-OK_SENDERS = {"Arvind", "Zeeshan"}
+EXCL = set(json.load(open(f"{WORK}/media-exclude.json"))) if os.path.exists(f"{WORK}/media-exclude.json") else set()
 SALE = re.compile(r"for sale|sale alert|\bselling\b|asking|expected price|₹|\brs\.? ?\d|contact|\bdm\b|price", re.I)
 stats = dict(converted_photos=0, converted_videos=0, skipped_sticker=0, skipped_gif=0, skipped_small=0,
-             skipped_duplicate=0, skipped_sale=0, skipped_member=0, skipped_document=0, pending_not_copied=0,
+             skipped_duplicate=0, skipped_sale=0, skipped_screenshot=0, skipped_excluded=0, skipped_document=0, pending_not_copied=0,
              already_done=0, failed=0)
 
 TR = str.maketrans('0123456789', 'ghijklmnop')  # file names without digit runs
@@ -63,6 +64,12 @@ def video(src, h):
         subprocess.run([FFMPEG, "-y", "-v", "error", "-i", dst, "-frames:v", "1", "-vf", "scale=480:-2", poster], check=False)
     return dst, False
 
+SALE_STRICT = re.compile(r"for sale|sale alert|\bselling\b|asking price|expected price|\bsold\b|price:|contact:", re.I)
+sale_times = {}  # group -> list of (ts, sender) of messages that look like sale posts
+for _k in GROUPS:
+    sale_times[_k] = [(json.loads(l)["ts"], json.loads(l)["sender"]) for l in open(f"{WORK}/{_k}.jsonl") if SALE_STRICT.search(json.loads(l)["text"] or "")]
+def sale_context(key, ts, sender):
+    return any(abs(ts - t0) <= 15 * 60 * 1000 and s0 == sender for t0, s0 in sale_times[key])
 seen = {k: v for k, v in man.items()}
 byhash = {v["hash"]: k for k, v in man.items() if v.get("hash")}
 for key in GROUPS:
@@ -73,15 +80,25 @@ for key in GROUPS:
         if mid in man and man[mid].get("status") in ("done", "skipped"):
             stats["already_done"] += 1; continue
         low = path.lower()
+        if sale_context(key, r["ts"], r["sender"]) and m.get("mime", "").startswith(("image", "video")):
+            stats["skipped_sale"] += 1; man[mid] = dict(status="skipped", why="sale"); continue
         if "stickers" in low: stats["skipped_sticker"] += 1; man[mid] = dict(status="skipped", why="sticker"); continue
         if "animated gifs" in low: stats["skipped_gif"] += 1; man[mid] = dict(status="skipped", why="gif"); continue
         if mime.startswith("application") or "documents" in low: stats["skipped_document"] += 1; man[mid] = dict(status="skipped", why="document"); continue
-        if r["sender"] not in OK_SENDERS: stats["skipped_member"] += 1; man[mid] = dict(status="skipped", why="member"); continue
+        if mid in EXCL: stats["skipped_excluded"] += 1; man[mid] = dict(status="skipped", why="personal (manual review)"); continue
         if SALE.search((r.get("text") or "") + " " + (m.get("caption") or "")):
             stats["skipped_sale"] += 1; man[mid] = dict(status="skipped", why="sale"); continue
         src = f"{MEDIA_SRC}/{path}"
         if not os.path.exists(src): stats["pending_not_copied"] += 1; man[mid] = dict(status="pending"); continue
         if os.path.getsize(src) < 20 * 1024: stats["skipped_small"] += 1; man[mid] = dict(status="skipped", why="small"); continue
+        if not mime.startswith("video"):
+            try:
+                with Image.open(src) as im0:
+                    ex = im0.getexif(); cam = bool(ex.get(271) or ex.get(272))
+                    w0, h0 = im0.size
+                    if (not cam) and (path.lower().endswith(".png") or max(w0, h0) / max(1, min(w0, h0)) >= 1.95):
+                        stats["skipped_screenshot"] += 1; man[mid] = dict(status="skipped", why="screenshot"); continue
+            except Exception: pass
         h = sha(src)
         if h in byhash and byhash[h] != mid:
             stats["skipped_duplicate"] += 1; man[mid] = dict(status="skipped", why="duplicate", of=byhash[h]); continue
@@ -93,8 +110,18 @@ for key in GROUPS:
         except Exception as e:
             stats["failed"] += 1; man[mid] = dict(status="failed", why=str(e)[:120]); print("FAIL", path, e); continue
         stats["converted_videos" if kind == "video" else "converted_photos"] += 1
-        man[mid] = dict(status="done", kind=kind, hash=h, file=fn(h), t=r["t"], group=key, caption=m.get("caption") or "")
+        man[mid] = dict(status="done", kind=kind, hash=h, file=fn(h), t=r["t"], group=key, sender=r["sender"], caption=m.get("caption") or "")
         byhash[h] = mid
         json.dump(man, open(MANIFEST, "w"))
+# apply the manual-review exclusions to entries converted earlier
+users = collections.Counter(v.get("file") for v in man.values() if v.get("status") == "done")
+for mid in list(man):
+    v = man[mid]
+    if mid in EXCL and v.get("status") == "done":
+        if users[v["file"]] <= 1:
+            for d, ext in (("img", "jpg"), ("thumb", "jpg"), ("vid", "mp4"), ("vid", "jpg")):
+                f = f"{OUT}/{d}/{v['file']}.{ext}"
+                if os.path.exists(f): os.remove(f)
+        man[mid] = dict(status="skipped", why="personal (manual review)"); stats["skipped_excluded"] += 1
 json.dump(man, open(MANIFEST, "w"))
 print(json.dumps(stats, indent=1))

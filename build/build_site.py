@@ -56,7 +56,11 @@ for f in sorted(glob.glob(f"{CONTENT}/pages/*.md")):
 places = [json.loads(l) for l in open(f"{CONTENT}/places.jsonl") if l.strip()]
 events = [json.loads(l) for l in open(f"{CONTENT}/events.jsonl") if l.strip()]
 man = json.load(open(f"{WORK}/media-manifest.json")) if os.path.exists(f"{WORK}/media-manifest.json") else {}
-done = [dict(v, id=k) for k, v in man.items() if v.get("status") == "done"]
+sender_of = {}
+for _k in GROUPS:
+    for _l in open(f"{WORK}/{_k}.jsonl"):
+        _r = json.loads(_l); sender_of[_r["id"]] = _r["sender"]
+done = [dict(v, id=k, sender=sender_of.get(k, "a member")) for k, v in man.items() if v.get("status") == "done"]
 
 # ---------- message counts per page (from the work folder; text never leaves it)
 msgs = []
@@ -139,7 +143,8 @@ def media_for(meta, limit=12):
     for part in meta.get("dates", "").split(","):
         if ".." in part: a, b = part.strip().split(".."); ranges.append((a, b))
     if not ranges: return []
-    return [d for d in sorted(done, key=lambda x: x["t"]) if any(a <= d["t"][:10] <= b for a, b in ranges)]
+    sel = [d for d in sorted(done, key=lambda x: x["t"]) if any(a <= d["t"][:10] <= b for a, b in ranges)]
+    return sorted(sel, key=lambda d: (d["sender"] not in ("Arvind", "Zeeshan"), d["t"]))  # organiser's posts first
 def thumbs(items, base, limit=12):
     ph = [d for d in items if d["kind"] == "photo"][:limit]; vd = [d for d in items if d["kind"] == "video"][:3]
     h = ""
@@ -205,9 +210,30 @@ for s, t, d in SECTIONS:
     inner = f"<h1>{esc(t)}</h1><p class='lede'>{esc(d)}</p><ul class='cards'>"
     for p in ps:
         inner += f'<li><a href="{p["slug"]}.html"><strong>{esc(p["title"])}</strong><span>{esc(p["summary"])}</span></a></li>'
+    if s == "glossary": inner += '<li><a href="people.html"><strong>Who is who</strong><span>Contributors by first name.</span></a></li>'
     if s == "events": inner += '<li><a href="../timeline.html"><strong>Timeline of tours and events</strong><span>Every dated tour and event in one list.</span></a></li>'
     inner += "</ul>"
     write(f"{s}/index.html", layout(t, inner, "../", d, s))
+
+# ---------- people (first names only)
+ROLES = {"Arvind": "Organiser and lead guide of NOROADS tours.", "Zeeshan": "Group member; keeps the archive these notes come from.",
+         "Gauthaman": "Coach (GMan Rides) who led the Adventure Fest training.", "Muthu": "Wild Rock Outdoors and Moto Park contact for practice sessions."}
+cnt = collections.Counter(); first = {}
+for k in GROUPS:
+    for l in open(f"{WORK}/{k}.jsonl"):
+        r = json.loads(l)
+        if r["sender"] != "a member" and r["text"]: cnt[r["sender"]] += 1; first.setdefault(r["sender"], r["t"][:10])
+items_by = collections.Counter()
+for i in places:
+    for nm in re.split(r",| and ", i["who"]):
+        nm = nm.strip()
+        if nm and nm not in ("a member", "others"): items_by[nm] += 1
+inner = '<p class="crumb"><a href="index.html">Glossary</a></p><h1>Who is who</h1><p class="lede">Contributors by first name, only where the chat itself shows who wrote a message. Most members are not named here: where the source does not tie a message to a name, the notes say "a member".</p><ul class="cards">'
+for nm, n in sorted(cnt.items(), key=lambda kv: -kv[1]):
+    if nm in ("Unknown",) or not nm.isalpha(): continue
+    inner += f'<li><a><strong>{esc(nm)}</strong><span>{esc(ROLES.get(nm, "Group member."))} {n} messages in these groups, first seen {dfmt(first[nm])}. {items_by[nm]} Places guide items.</span></a></li>'
+inner += "</ul>"
+write("glossary/people.html", layout("Who is who", inner, "../", "Contributors by first name", "glossary"))
 
 # ---------- timeline
 LINKS = [("hampi","wild-hampi"),("chikmagalur","wild-chikmagalur"),("100k","hundred-k"),("jiffy","jiffy"),("coorg","wild-coorg"),("kabini","wild-kabini"),("adventure fest","adventure-fest"),("for her","adventure-fest"),("cardo","cardo-demo-rides"),("academy","academy")]
