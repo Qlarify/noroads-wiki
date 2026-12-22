@@ -230,7 +230,7 @@ for i in places:
         if nm and nm not in ("a member", "others"): items_by[nm] += 1
 inner = '<p class="crumb"><a href="index.html">Glossary</a></p><h1>Who is who</h1><p class="lede">Contributors by first name, only where the chat itself shows who wrote a message. Most members are not named here: where the source does not tie a message to a name, the notes say "a member".</p><ul class="cards">'
 for nm, n in sorted(cnt.items(), key=lambda kv: -kv[1]):
-    if nm in ("Unknown",) or not nm.isalpha(): continue
+    if nm in ("Unknown",) or not (nm.isascii() and nm.isalpha() and len(nm) >= 3): continue
     inner += f'<li><a><strong>{esc(nm)}</strong><span>{esc(ROLES.get(nm, "Group member."))} {n} messages in these groups, first seen {dfmt(first[nm])}. {items_by[nm]} Places guide items.</span></a></li>'
 inner += "</ul>"
 write("glossary/people.html", layout("Who is who", inner, "../", "Contributors by first name", "glossary"))
