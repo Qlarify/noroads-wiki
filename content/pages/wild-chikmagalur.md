@@ -1,12 +1,12 @@
 ---
 title: Wild Chikmagalur
 section: trails
-summary: Two-day guided tour into the Western Ghats foothills. Run 21 to 22 Feb 2026 and again 13 to 14 Jun 2026.
+summary: Two-day guided tour into the Western Ghats foothills. Run 21 to 22 Feb 2026 and again 13 to 14 Jun 2026; next run 25 to 26 Dec 2026.
 best: Same route feels different by season, said a member after two 100K rides and this one.
 hazards: Hot to wet depending on season; water crossings and forest sections.
-dates: 2025-10-31..2025-11-01,2026-02-15..2026-02-16,2026-02-21..2026-02-24,2026-06-10..2026-06-19,2026-11-26..2026-12-02
+dates: 2025-10-31..2025-11-01,2026-02-15..2026-02-16,2026-02-21..2026-02-24,2026-06-10..2026-06-19,2026-11-26..2026-12-02,2026-12-23..2026-12-26
 keywords: chikmagalur|chikkamagalur|christmas
-verified: 2026-12-01
+verified: 2026-12-23
 ---
 ## Timeline
 - **30 Oct 2025 (posted 31 Oct):** the team finished a recce and called it "one heck of a track".
@@ -23,3 +23,4 @@ Stage 1 is the same for Chikmagalur, Kabini and Coorg: Kanakapura Road to Channa
 ## December run
 - **26 Nov 2026:** the organiser asked how many wanted a last tour of the year over the Christmas weekend. A member asked if it was the same track as earlier this year and was told yes; another said it is holiday time for families.
 - **25 to 26 Dec 2026 (Friday and Saturday):** announced on 30 Nov with a correction the same day, and in Updates on 1 Dec. 300+ km of dirt, hidden forest tracks, remote countryside, water crossings, mountain backroads; route, stay, meals and logistics included.
+- **23 Dec 2026:** Arvind said one last slot was open for this run.

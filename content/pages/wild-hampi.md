@@ -1,17 +1,24 @@
 ---
 title: Wild Hampi
 section: trails
-summary: Three-day guided tour through the dry lands of Central Karnataka. Ran 24 to 26 Jan 2026 with six riders.
+summary: Three-day guided tour through the dry lands of Central Karnataka. Ran 24 to 26 Jan 2026 with six riders; next run 23 to 25 Jan 2027.
 best: Cooler months. The organiser said the route "can get real hot real soon".
 hazards: Heat later in the year; one rider reported a highside on day 2.
-dates: 2026-01-24..2026-01-27,2026-11-05..2026-11-06,2026-12-15..2026-12-16
+dates: 2026-01-24..2026-01-27,2026-11-05..2026-11-06,2026-12-15..2026-12-16,2026-12-22..2026-12-23
 keywords: hampi|bespoke
-verified: 2026-12-15
+verified: 2026-12-23
 ---
+## Next run: 23 to 25 January 2027
+Announced by Arvind on 22 Dec 2026 as the way to start 2027: Saturday, Sunday and Monday, on "some of our favourite tracks in Central Karnataka".
+- **Terrain:** open farmland, windmills, small villages, secluded hillocks and plenty of dirt.
+- **Included:** stays, meals, on-ride snacks and refreshments, lead and sweep riders, a backup truck, mechanical and medical support.
+- **Price and number of slots:** not given in the post. The figures further down are for the January 2026 run.
+- **To join:** message the organiser, or see the tour page at noroads.in/wild-hampi.
+
 ## What it is
 A guided Inner Circle tour, announced on 25 Dec 2025 as the first NOROADS ride of 2026, an all new route, limited to six slots. Details followed on 26 Dec 2025 with an itinerary PDF.
 
-## The numbers (26 Dec 2025)
+## The numbers for the January 2026 run (26 Dec 2025)
 - Dates: Saturday to Monday, 24 to 26 Jan 2026.
 - Cost: Rs 14,990. Six riders only.
 - Included: lead and sweep rider, 3-star or equivalent stays, all meals, a snack pack (ORS, chikki, wafers), merch (cap, lanyard, stickers), a trained paramedic and first aid, tools and spares support.
