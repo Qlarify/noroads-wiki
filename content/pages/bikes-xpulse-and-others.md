@@ -2,9 +2,9 @@
 title: Xpulse, KTM, Himalayan and others
 section: bikes
 summary: Ownership notes from member threads, one source each.
-dates: 2026-03-15..2026-03-16,2026-07-22..2026-07-23,2026-09-23..2026-09-24,2026-11-03..2026-11-06,2026-11-16..2026-11-21
+dates: 2026-03-15..2026-03-16,2026-07-22..2026-07-23,2026-09-23..2026-09-24,2026-11-03..2026-11-06,2026-11-16..2026-11-21,2026-12-24..2026-12-24
 keywords: xpulse|210|himalayan|390|ktm|vstrom|acclaim|service center|himalayan 750|desert x|motoverse|stator
-verified: 2026-11-20
+verified: 2026-12-25
 ---
 - **Xpulse 210 (15 Mar 2026):** members shared mixed reports: some had cylinder heads replaced in the first batch, covered free, and said service downtime of a few days to a week is normal; others sold their bikes over the stories. Service centres named: Rajajinagar and HBR.
 - **KTM 390 Adventure:** a seller got Rs 2.7 lakh for a five-year, 20k km bike with many aftermarket parts; "resale on KTM is sad".
@@ -21,3 +21,4 @@ verified: 2026-11-20
 - **Ducati Desert X Rally (3 Nov):** one member said a friend once waited 9 months for parts; another said first-generation bikes were few in India.
 - **Rental:** a member could not find a KTM 390 Enduro to rent in Bengaluru (16 Nov).
 - **Service:** Rajajinagar and Sai Hero in Banashankari were recommended for an Xpulse 210; see the [[places-bengaluru|Bengaluru places guide]].
+- **Xpulse 210 owner's report (24 Dec 2026):** one member has ridden theirs to Adi Kailash, Manang and Upper Mustang without a single breakdown and calls it worth the money. They said the first and second lots did have engine head issues, and that bikes sold after those have had no engine issues. Their only trouble was an aftermarket tubeless rim set; see [[tyres-and-tools]].
