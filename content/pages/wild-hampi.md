@@ -6,12 +6,13 @@ best: Cooler months. The organiser said the route "can get real hot real soon".
 hazards: Heat later in the year; one rider reported a highside on day 2.
 dates: 2026-01-24..2026-01-27,2026-11-05..2026-11-06,2026-12-15..2026-12-16,2026-12-22..2026-12-23
 keywords: hampi|bespoke
-verified: 2026-12-23
+verified: 2026-12-27
 ---
 ## Next run: 23 to 25 January 2027
 Announced by Arvind on 22 Dec 2026 as the way to start 2027: Saturday, Sunday and Monday, on "some of our favourite tracks in Central Karnataka".
 - **Terrain:** open farmland, windmills, small villages, secluded hillocks and plenty of dirt.
 - **Included:** stays, meals, on-ride snacks and refreshments, lead and sweep riders, a backup truck, mechanical and medical support.
+- **First tour of 2027:** Arvind confirmed the dates again in the Chikmagalur recap and said the 2027 calendar is being worked on (27 Dec 2026).
 - **Price and number of slots:** not given in the post. The figures further down are for the January 2026 run.
 - **To join:** message the organiser, or see the tour page at noroads.in/wild-hampi.
 
